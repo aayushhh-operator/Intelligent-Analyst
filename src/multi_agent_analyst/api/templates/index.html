@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ app_name }}</title>
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="top-bar">
+        <div>
+          <h1>{{ app_name }}</h1>
+          <p>Groq-powered multi-agent business analytics platform</p>
+        </div>
+        <span class="status-chip" id="healthBadge">Checking API...</span>
+      </header>
+
+      <main class="content-grid">
+        <section class="panel query-panel">
+          <h2>Investigation Query</h2>
+          <form id="analysisForm">
+            <label for="queryInput">Business question</label>
+            <textarea
+              id="queryInput"
+              name="query"
+              rows="5"
+              required
+              placeholder="Explain the week-over-week revenue decline and key root causes."
+            ></textarea>
+            <button type="submit" id="submitBtn">Run Analysis</button>
+          </form>
+          <p class="meta" id="timingText"></p>
+        </section>
+
+        <section class="panel output-panel">
+          <h2>Analysis Output</h2>
+          <div class="result-block">
+            <h3>Executive Summary</h3>
+            <p id="summaryText">Submit a query to generate a report.</p>
+          </div>
+          <div class="result-block">
+            <h3>Recommendations</h3>
+            <ul id="recommendationsList"></ul>
+          </div>
+          <div class="result-block">
+            <h3>Agent Outputs (JSON)</h3>
+            <pre id="jsonOutput"></pre>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+  </html>

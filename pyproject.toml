@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multi-agent-analyst"
+version = "0.1.0"
+description = "Production-style Groq-powered multi-agent analytics platform."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Multi-Agent Analyst Team" }]
+dependencies = [
+  "groq>=0.12.0",
+  "langgraph>=0.2.30",
+  "pydantic>=2.8.0",
+  "python-dotenv>=1.0.1",
+  "fastapi>=0.114.0",
+  "uvicorn>=0.30.0",
+  "jinja2>=3.1.4",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "ruff>=0.6.0",
+  "httpx>=0.27.0",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"multi_agent_analyst.api" = ["templates/*.html", "static/*.css", "static/*.js"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
